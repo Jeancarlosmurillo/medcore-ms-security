@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMINISTRADOR
+  MEDICO
+  ENFERMERA
+  PACIENTE
+}
+
+model Departamento {
+  id                String            @id @default(auto()) @map("_id") @db.ObjectId
+  nombre            String            @unique
+  especializaciones Especializacion[]
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  Users             Users[]
+}
+
+model Especializacion {
+  id             String       @id @default(auto()) @map("_id") @db.ObjectId
+  nombre         String
+  departamento   Departamento @relation(fields: [departamentoId], references: [id])
+  departamentoId String
+  usuarios       Users[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Users {
+  id                      String    @id @default(auto()) @map("_id") @db.ObjectId
+  email                   String    @unique
+  fullname                String
+  current_password        String
+  status                  String    @default("PENDING")
+  verificationCode        String?
+  verificationCodeExpires DateTime?
+  role                    Role      @default(PACIENTE)
+  refreshToken            String?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  // Relaciones
+  especializacion   Especializacion? @relation(fields: [especializacionId], references: [id])
+  especializacionId String?
+  departamento      Departamento?    @relation(fields: [departamentoId], references: [id])
+  departamentoId    String?
+
+  license_number String?
+  phone          String?
+  date_of_birth  DateTime?
+}
