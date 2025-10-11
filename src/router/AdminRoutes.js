@@ -4,8 +4,14 @@ const path = require("path");
 const { importUsersFromCSV } = require("../controllers/AdminController");
 const authMiddleware = require("../middleware/authMiddleware");
 const isAdminMiddleware = require("../middleware/adminMiddleware");
+const isMedicoMiddleware = require("../middleware/medicoMiddleware");
+const isEnfermeroMiddleware = require("../middleware/enfermeroMiddleware");
 
 const router = express.Router();
+
+router.get('/admin-dashboard', isAdminMiddleware, (req, res) => {
+  res.json({ message: "Acceso concedido al panel de administración" });
+});
 
 // Configuración de Multer
 const storage = multer.diskStorage({

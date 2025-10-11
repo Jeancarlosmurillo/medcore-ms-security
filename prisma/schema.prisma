@@ -28,7 +28,7 @@ model Departamento {
   updatedAt         DateTime          @updatedAt
   Users             Users[]
 }
-
+ 
 model Especializacion {
   id             String       @id @default(auto()) @map("_id") @db.ObjectId
   nombre         String
