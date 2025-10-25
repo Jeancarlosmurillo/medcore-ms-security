@@ -8,9 +8,15 @@ require('dotenv').config();
 const port = process.env.PORT || 3000;
 const app = express();
 
+// Orígenes permitidos configurables por variable de entorno (separados por coma).
+// Si no se define CORS_ORIGIN, se permite cualquier origen (útil en desarrollo).
+const corsOrigin = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim())
+  : '*';
+
 app.use(cors({
-  origin: '*',   
-  credentials: false, 
+  origin: corsOrigin,
+  credentials: false,
 }));
 
 app.use(bodyParser.json());
